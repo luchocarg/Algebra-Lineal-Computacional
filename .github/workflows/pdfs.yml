@@ -1,0 +1,54 @@
+name: Compilar PDFs y Ankis
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "**/*.typ"
+      - "scripts/build_apkg.py"
+      - ".github/workflows/pdfs.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-releases:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout del repositorio
+        uses: actions/checkout@v4
+
+      - name: Instalar Typst
+        uses: typst-community/setup-typst@v5
+
+      - name: Instalar uv
+        uses: astral-sh/setup-uv@v5
+
+      - name: Compilar PDFs y mazo Anki
+        run: |
+          mkdir -p release-assets
+
+          typst compile apunte/alc_apunte.typ release-assets/alc-teoremas.pdf
+          typst compile --input con-conclusiones=1 apunte/alc_apunte.typ release-assets/alc-teoremas-con-conclusiones.pdf
+          uv run --no-project --with genanki python scripts/build_apkg.py release-assets/alc-ankis.apkg
+
+      - name: Publicar assets en GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git tag -f pdfs
+          git push -f origin pdfs
+
+          if gh release view pdfs >/dev/null 2>&1; then
+            gh release view pdfs --json assets --jq '.assets[].name' | while IFS= read -r existing; do
+              [ -z "$existing" ] && continue
+              if [ ! -f "release-assets/$existing" ]; then
+                gh release delete-asset pdfs "$existing" --yes
+              fi
+            done
+          else
+            gh release create pdfs --title "ALC" --notes ""
+          fi
+
+          gh release upload pdfs release-assets/* --clobber

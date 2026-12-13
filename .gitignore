@@ -1,0 +1,72 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# Entornos virtuales
+.venv/
+venv/
+ENV/
+env/
+
+# Testing / Coverage / Linters
+.pytest_cache/
+.hypothesis/
+.coverage
+htmlcov/
+.ruff_cache/
+.mypy_cache/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Editores / SO / Agentes locales
+.vscode/
+.idea/
+.gemini/
+.claude/
+.cursor/
+.codex/
+*.swp
+*~
+.DS_Store
+Thumbs.db
+
+# Variables de entorno, credenciales y logs
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.secret
+*.log
+
+# Xournal++ (backups / autoguardado), PDFs compilados y cachés/mazos Anki
+*.xopp~
+*.autosave.xopp
+*.pdf
+*.apkg
+.ankify/
+build/
+release-assets/
+
+# Material original local (excluido del repo público)
+borradores/
+apunte/.ankify/
