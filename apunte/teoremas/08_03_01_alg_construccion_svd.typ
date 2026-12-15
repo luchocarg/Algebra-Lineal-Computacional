@@ -6,8 +6,8 @@
   "8.3",
   "Construcción de la SVD y forma reducida (compacta)",
   cap: "Cap 8 - SVD",
-  conclusiones: [
-    También puede iniciarse diagonalizando $A A^* in bb(K)^(m times m)$ si $m < n$ (para obtener $U$ y luego $v_i = 1 / sigma_i A^* u_i$). En la práctica numérica (ej. `np.linalg.svd`), *no* se forma explícitamente $A^* A$ porque eleva al cuadrado el número de condición ($kappa_2(A^* A) = kappa_2(A)^2$); se bidiagonaliza $A$ con transformaciones unitarias y se aplica un algoritmo tipo QR. Guardar la forma compacta de rango $k$ reduce el almacenamiento de $m n$ a $k(m + n + 1)$ números.
+  ejemplo: [
+    Para $A = mat(1, 1; 0, 0)$: $A^T A = mat(1, 1; 1, 1)$ tiene autovalores $lambda_1 = 2, lambda_2 = 0$ con $v_1 = frac(1, sqrt(2)) (1, 1)^T$, $v_2 = frac(1, sqrt(2)) (1, -1)^T$. Luego $sigma_1 = sqrt(2)$, $u_1 = frac(1, sqrt(2)) A v_1 = (1, 0)^T$ y se completa con $u_2 = (0, 1)^T$. Forma compacta: $A = sqrt(2) u_1 v_1^T$.
   ],
 )[
   Para construir la SVD $A = U Sigma V^*$ de $A in bb(K)^(m times n)$ de rango $r$:

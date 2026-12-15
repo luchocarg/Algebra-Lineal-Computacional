@@ -6,8 +6,8 @@
   "8.6.2",
   [Pseudoinversa de Moore-Penrose A#super[†] y condición rectangular],
   cap: "Cap 8 - SVD",
-  conclusiones: [
-    $A^dagger$ existe y es *única* para toda matriz $A in bb(K)^(m times n)$ (sin importar su forma ni su rango). Satisface las cuatro ecuaciones de Moore-Penrose: $A A^dagger A = A$, $A^dagger A A^dagger = A^dagger$, $(A A^dagger)^* = A A^dagger$ y $(A^dagger A)^* = A^dagger A$. Además $norm(A^dagger)_2 = 1 / sigma_r$, y para $A$ de rango columna completo ($op("rg")(A) = n$) se cumple $A^dagger A = I_n$ y $A^dagger = (A^* A)^(-1) A^*$ (en particular, si $A$ tiene columnas ortonormales, $A^dagger = A^*$).
+  ejemplo: [
+    Para $A = mat(2, 0; 0, 0; 0, 0) in bb(R)^(3 times 2)$ ($sigma_1 = 2$), su pseudoinversa es $A^dagger = mat(1/2, 0, 0; 0, 0, 0) in bb(R)^(2 times 3)$. Si $A$ tiene columnas LI ($op("rg")(A) = n$), vale $A^dagger = (A^* A)^(-1) A^*$.
   ],
 )[
   Dada $A in bb(K)^(m times n)$ con SVD $A = U Sigma V^*$ y valores singulares no nulos $sigma_1 >= dots.c >= sigma_r > 0$, la _pseudoinversa_ de $A$ se define como:

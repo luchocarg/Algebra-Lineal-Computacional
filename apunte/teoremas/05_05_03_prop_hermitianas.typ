@@ -6,8 +6,10 @@
   "5.5.3",
   "Propiedades espectrales de matrices Hermitianas",
   cap: "Cap 5 - Diagonalización",
-  conclusiones: [
-    Combinado con Prop. 5.5.2, toda Hermitiana (o simétrica real) es unitariamente (ortogonalmente) diagonalizable con autovalores reales. El ítem 3 muestra que la congruencia $S^* A S$ preserva la Hermiticidad (y también la semidefinición positiva, o la definición positiva si $S$ es invertible).
+  demo: [
+    1. Conjugando/trasponiendo el escalar $x^* A x$: $overline(x^* A x) = (x^* A x)^* = x^* A^* x = x^* A x$, luego es real.
+    2. Si $A v = lambda v$ ($v != 0$), $lambda (v^* v) = v^* A v in bb(R)$ y $v^* v = norm(v)_2^2 > 0$, luego $lambda in bb(R)$.
+    3. $(S^* A S)^* = S^* A^* (S^*)^* = S^* A S$.
   ],
 )[
   Si $A$ es Hermitiana, entonces:

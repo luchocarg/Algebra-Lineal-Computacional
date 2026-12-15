@@ -6,8 +6,10 @@
   "8.6.7",
   [Parametrización de todas las soluciones vía A#super[†]],
   cap: "Cap 8 - SVD",
-  conclusiones: [
-    Conecta con la estructura afín (Prop. 1.7.2): $A^dagger b$ es la solución particular de norma mínima (en $op("ker")(A)^perp$) e $I_n - A^dagger A$ es el proyector ortogonal sobre $op("ker")(A)$, de modo que $(I_n - A^dagger A) y$ recorre exactamente todo $op("ker")(A)$.
+  demo: [
+    Dado $x = A^dagger b + (I_n - A^dagger A) y$, usando $A A^dagger b = b$ y $A A^dagger A = A$ se tiene:
+    $ A x = A A^dagger b + (A - A A^dagger A) y = b + 0 = b, $
+    luego es solución. Recíprocamente, si $A x = b$, tomando $y = x$ vale $(I_n - A^dagger A) x = x - A^dagger (A x) = x - A^dagger b$, así que $x = A^dagger b + (I_n - A^dagger A) x$.
   ],
 )[
   Dadas $A in bb(K)^(m times n)$ y $b in bb(K)^m$, si $A A^dagger b = b$, todos los vectores de la forma

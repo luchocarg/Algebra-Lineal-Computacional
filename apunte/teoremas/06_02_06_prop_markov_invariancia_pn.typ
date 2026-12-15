@@ -6,8 +6,10 @@
   "6.2.6",
   "Invariancia del conjunto de distribuciones",
   cap: "Cap 6 - Procesos de Markov",
-  conclusiones: [
-    Aquí $P_n = {pi in bb(R)^n : pi_i >= 0, sum_(i=1)^n pi_i = 1}$. Al iterar $pi^((k)) = M^k pi^((0))$, cada vector conserva no negatividad y suma total igual a $1$.
+  demo: [
+    Como $m_(i, j) >= 0$ y $pi_j >= 0$, cada entrada $(M pi)_i = sum_j m_(i, j) pi_j >= 0$. Además, sumando todas las entradas con $e = (1, dots.c, 1)^T$:
+    $ sum_(i=1)^n (M pi)_i = e^T M pi = e^T pi = sum_(j=1)^n pi_j = 1, $
+    luego $M pi in P_n$.
   ],
 )[
   Si $pi in P_n$ y $M in bb(R)^(n times n)$ es una matriz de Markov, entonces $M pi in P_n$.

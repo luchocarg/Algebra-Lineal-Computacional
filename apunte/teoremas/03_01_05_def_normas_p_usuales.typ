@@ -6,8 +6,8 @@
   "3.1",
   "Normas vectoriales usuales (normas-p)",
   cap: "Cap 3 - Normas y Producto Interno",
-  conclusiones: [
-    La norma-$2$ es la única norma-$p$ inducida por un producto interno ($norm(v)_2 = sqrt(v^* v)$) y la única invariante por transformaciones unitarias/ortogonales. Además, para todo $v in bb(K)^n$ vale $lim_(p -> +infinity) norm(v)_p = norm(v)_infinity$.
+  ejemplo: [
+    Para $v = (3, -4)^T$: $norm(v)_1 = 3 + 4 = 7$, $norm(v)_2 = sqrt(9 + 16) = 5$ y $norm(v)_infinity = max{3, 4} = 4$.
   ],
 )[
   Para $v = (v_1, dots.c, v_n)^T in bb(K)^n$ y $1 <= p < infinity$, se definen:

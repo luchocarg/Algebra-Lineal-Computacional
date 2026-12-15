@@ -6,8 +6,10 @@
   "7.2–7.3",
   "Richardson, Jacobi, Gauss-Seidel y SOR",
   cap: "Cap 7 - Métodos Iterativos",
-  conclusiones: [
-    No hace falta construir ni invertir explícitamente $M_J$, $M_("GS")$ ni $M_omega$: se implementan por coordenadas (requieren $a_(i i) != 0$). *Jacobi* es directamente paralelizable; *Gauss-Seidel* usa los valores recién actualizados (suele converger más rápido pero es secuencial). En *SOR*, $omega = 1$ recupera Gauss-Seidel, $det(M_omega) = (1 - omega)^n$, y $0 < omega < 2$ es condición *necesaria* para converger (y suficiente si $A$ es SDP, teorema de Ostrowski).
+  ejemplo: [
+    Para $2 x_1 + x_2 = 5$, $x_1 + 3 x_2 = 5$ (solución $x = (2, 1)^T$) partiendo de $x^((0)) = (0, 0)^T$:
+    - *Jacobi:* $x_1^((1)) = 5/2 = 2.5$, $x_2^((1)) = 5/3 approx 1.67$.
+    - *Gauss-Seidel:* $x_1^((1)) = 5/2 = 2.5$, y usando $x_1^((1))$ al instante, $x_2^((1)) = (5 - 2.5) / 3 approx 0.83$ (más cerca de $(2, 1)^T$).
   ],
 )[
   Descomponiendo $A = L + D + U$ (triangular inferior estricta, diagonal y triangular superior estricta):

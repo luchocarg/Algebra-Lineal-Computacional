@@ -6,8 +6,10 @@
   "1.4.14",
   "Criterios de nulidad del determinante",
   cap: "Cap 1 - Nociones básicas",
-  conclusiones: [
-    Para $A in bb(K)^(n times n)$ son equivalentes: $A$ invertible $<==> det(A) != 0 <==> op("rg")(A) = n <==> op("ker")(A) = {0} <==> 0$ no es autovalor. En cómputo numérico, $|det(A)|$ pequeño *no* implica mal condicionamiento (ej. $det(0.1 I_n) = 10^(-n)$ con $kappa(0.1 I_n) = 1$).
+  demo: [
+    - Si $A$ tiene dos filas iguales, al intercambiarlas la matriz no cambia pero $det(A) = -det(A)$, luego $det(A) = 0$.
+    - Si tiene una fila de ceros, multiplicarla por $0$ da $det(A) = 0 dot det(A) = 0$.
+    - Por eliminación gaussiana, $A$ es invertible si y solo si al triangular no quedan filas nulas, lo que equivale a que el producto de los pivotes (igual a $plus.minus det(A)$) sea no nulo.
   ],
 )[
   - Si $A$ tiene dos filas iguales, $det(A) = 0$.

@@ -6,8 +6,8 @@
   "4.3.1",
   "Pivoteo parcial en matrices invertibles",
   cap: "Cap 4 - Métodos Directos",
-  conclusiones: [
-    Toda matriz invertible admite factorización $P A = L U$ con $|l_(i j)| <= 1$ en $approx frac(2, 3) n^3$ operaciones. Aunque en el peor caso teórico $U$ puede crecer hasta $2^(n-1)$, en la práctica el pivoteo parcial es el método directo estándar.
+  demo: [
+    Si en algún paso $k$ toda la subcolumna debajo del pivote (incluido $a_(k, k)^((k-1))$) fuese nula, la submatriz activa tendría su primera columna de ceros y por ende determinante nulo. Como las operaciones elementales y permutaciones solo escalan o cambian de signo el determinante, esto implicaría $det(A) = 0$, contradiciendo que $A$ es invertible. Luego siempre existe un pivote no nulo en la columna $k$.
   ],
 )[
   Trabajando con aritmética exacta, si $det(A) != 0$, el algoritmo de pivoteo parcial no tiene pivotes nulos.

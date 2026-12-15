@@ -6,8 +6,8 @@
   "5.2–5.5",
   "Autovalor, autovector, semejanza y matriz normal",
   cap: "Cap 5 - Diagonalización",
-  conclusiones: [
-    $E_lambda$ es siempre un subespacio no trivial cuando $lambda$ es autovalor, y su dimensión es la *multiplicidad geométrica* $m_g (lambda) = dim(E_lambda)$. Matrices semejantes representan la misma transformación lineal en bases distintas y comparten polinomio característico, autovalores, traza, determinante y rango. Toda matriz Hermitiana, antihermitiana o unitaria es normal.
+  ejemplo: [
+    Para $A = mat(2, 1; 1, 2)$ (simétrica, por ende normal): $A (1, 1)^T = 3 (1, 1)^T$ y $A (1, -1)^T = 1 (1, -1)^T$, luego sus autovalores son $3$ y $1$.
   ],
 )[
   Dada $A in bb(K)^(n times n)$:

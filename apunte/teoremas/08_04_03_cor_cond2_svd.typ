@@ -6,8 +6,11 @@
   "8.4.3",
   "Número de condición en norma-2 vía SVD",
   cap: "Cap 8 - SVD",
-  conclusiones: [
-    $A$ está mal condicionada cuando $sigma_1 (A) >> sigma_n (A)$. Si $A$ es normal, $sigma_i (A) = |lambda_i (A)|$ y $op("cond")_2 (A) = (max_i |lambda_i|) / (min_i |lambda_i|)$; en matrices no normales, todos los autovalores pueden ser iguales a $1$ y aun así $op("cond")_2 (A)$ ser arbitrariamente grande.
+  demo: [
+    Si $A = U Sigma V^*$ es inversible, entonces $A^(-1) = V Sigma^(-1) U^*$ tiene valores singulares $1 / sigma_n >= dots.c >= 1 / sigma_1 > 0$. Por Teor. 8.4.1, $norm(A)_2 = sigma_1 (A)$ y $norm(A^(-1))_2 = 1 / (sigma_n (A))$, luego $op("cond")_2 (A) = norm(A)_2 norm(A^(-1))_2 = (sigma_1 (A)) / (sigma_n (A))$.
+  ],
+  ejemplo: [
+    Para una matriz triangular superior $A = mat(1, 10; 0, 1)$, los autovalores son ambos $1$, pero $sigma_1 approx 10.1$, $sigma_2 approx 0.099$, luego $op("cond")_2 (A) approx 102$ (a diferencia de una matriz normal, donde $op("cond")_2 = frac(|lambda_max|, |lambda_min|)$).
   ],
 )[
   Si $A in bb(K)^(n times n)$ es inversible,

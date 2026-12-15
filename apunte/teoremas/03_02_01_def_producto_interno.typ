@@ -6,8 +6,8 @@
   "3.2.1",
   "Producto interno canónico",
   cap: "Cap 3 - Normas y Producto Interno",
-  conclusiones: [
-    Induce la norma euclídea $norm(u)_2 = sqrt(chevron.l u comma u chevron.r)$. En $bb(C)^n$, con esta convención $u^* v$ es conjugado-lineal en el primer argumento ($chevron.l alpha u, v chevron.r = overline(alpha) chevron.l u, v chevron.r$), lineal en el segundo y hermítico ($chevron.l u, v chevron.r = overline(chevron.l v comma u chevron.r)$).
+  ejemplo: [
+    En $bb(C)^2$, para $u = (i, 1)^T$ y $v = (2, -i)^T$: $chevron.l u, v chevron.r = overline(i) dot 2 + overline(1) dot (-i) = -2 i - i = -3 i$.
   ],
 )[
   Dados dos vectores $u, v in bb(K)^n$, definimos el producto interno canónico por:

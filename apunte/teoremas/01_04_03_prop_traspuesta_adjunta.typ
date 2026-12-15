@@ -6,8 +6,12 @@
   "1.4.3",
   "Propiedades de la traspuesta",
   cap: "Cap 1 - Nociones básicas",
-  conclusiones: [
-    El orden de los factores se invierte (igual que con la adjunta $(A B)^* = B^* A^*$ y con la inversa $(A B)^(-1) = B^(-1) A^(-1)$). Consecuencia inmediata: $A^T A$ y $A A^T$ son siempre simétricas.
+  demo: [
+    1. $((A^T)^T)_(i, j) = (A^T)_(j, i) = A_(i, j)$, luego $(A^T)^T = A$.
+    2. $((A B)^T)_(i, j) = (A B)_(j, i) = sum_k A_(j, k) B_(k, i) = sum_k (B^T)_(i, k) (A^T)_(k, j) = (B^T A^T)_(i, j)$.
+  ],
+  ejemplo: [
+    Para cualquier $A in bb(R)^(m times n)$, $(A^T A)^T = A^T (A^T)^T = A^T A$, es decir $A^T A$ es siempre simétrica.
   ],
 )[
   Para matrices de dimensiones compatibles:

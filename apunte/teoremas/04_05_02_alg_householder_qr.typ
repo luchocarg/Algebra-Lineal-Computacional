@@ -6,8 +6,8 @@
   "4.5",
   "Reflectores de Householder (HH) y QR por Householder",
   cap: "Cap 4 - Métodos Directos",
-  conclusiones: [
-    Cada reflector $H = I - 2 (v v^*) / (v^* v)$ es *Hermitiano*, *unitario* ($H^* H = I$), *involutivo* ($H^2 = I$) y tiene $det(H) = -1$ (reflexión respecto del hiperplano $v^perp$). Nunca se arma $H$ explícitamente: multiplicar $H B = B - 2 v (v^* B) / (v^* v)$ cuesta solo $O(m n)$. Elegir el signo $+op("sgn")(x_1)$ evita cancelación catastrófica. Costo total de QR: $approx 2 m n^2 - frac(2, 3) n^3$ flops ($approx frac(4, 3) n^3$ si $m = n$), con ortogonalidad estable a precisión $O(epsilon)$ (superior a MGS).
+  ejemplo: [
+    Para llevar $x = (3, 4)^T$ ($norm(x)_2 = 5$) a múltiplo de $e_1$: $v = (3, 4)^T + 5 (1, 0)^T = (8, 4)^T$, $v^T v = 80$, luego $H = I - frac(2, 80) mat(64, 32; 32, 16) = mat(-3/5, -4/5; -4/5, 3/5)$ y $H x = (-5, 0)^T$. (Costo QR por HH: $approx 2 m n^2 - frac(2, 3) n^3$ flops, ortogonalidad estable a precisión $O(epsilon)$).
   ],
 )[
   Dado $x in bb(R)^k$ ($x != 0$), el _reflector de Householder_ que anula todas las entradas salvo la primera es:

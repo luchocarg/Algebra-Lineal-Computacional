@@ -6,8 +6,14 @@
   "3.3.7",
   "Invariancia unitaria de norma-2 y Frobenius",
   cap: "Cap 3 - Normas y Producto Interno",
-  conclusiones: [
-    También vale multiplicar a derecha por $U in bb(K)^(m times m)$ unitaria: $norm(A U)_2 = norm(A)_2$, $norm(A U)_F = norm(A)_F$, y en conjunto $norm(Q A U)_2 = norm(A)_2$ y $norm(Q A U)_F = norm(A)_F$. Es la base de QR, Householder, Givens y SVD; *no* vale en general para $norm(dot)_1$ ni $norm(dot)_infinity$.
+  demo: [
+    1. $norm(Q v)_2^2 = (Q v)^* (Q v) = v^* Q^* Q v = v^* v = norm(v)_2^2$.
+    2. Por 1, $norm(Q)_2 = max_(norm(v)_2 = 1) norm(Q v)_2 = 1$.
+    3. $norm(Q A)_2 = max_(norm(v)_2 = 1) norm(Q A v)_2 = max_(norm(v)_2 = 1) norm(A v)_2 = norm(A)_2$.
+    4. $norm(Q A)_F^2 = op("tr")((Q A)^* (Q A)) = op("tr")(A^* Q^* Q A) = op("tr")(A^* A) = norm(A)_F^2$.
+  ],
+  ejemplo: [
+    Si $Q = frac(1, sqrt(2)) mat(1, -1; 1, 1)$ (rotación $45 degree$) y $A = I_2$, entonces $norm(Q A)_2 = 1 = norm(A)_2$ y $norm(Q A)_F = sqrt(2) = norm(A)_F$, pero $norm(Q A)_1 = norm(Q A)_infinity = sqrt(2) != 1 = norm(A)_1$ (en general $norm(dot)_1, norm(dot)_infinity$ *no* son unitariamente invariantes).
   ],
 )[
   Sea $A in bb(K)^(n times m)$ y $Q in bb(K)^(n times n)$ unitaria/ortogonal. Resulta:

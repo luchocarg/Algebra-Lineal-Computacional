@@ -30,7 +30,9 @@ jobs:
           mkdir -p release-assets
 
           typst compile apunte/alc_apunte.typ release-assets/alc-teoremas.pdf
-          typst compile --input con-conclusiones=1 apunte/alc_apunte.typ release-assets/alc-teoremas-con-conclusiones.pdf
+          typst compile --input con-ejemplos=1 apunte/alc_apunte.typ release-assets/alc-teoremas-con-ejemplos.pdf
+          typst compile --input con-demos=1 apunte/alc_apunte.typ release-assets/alc-teoremas-con-demos.pdf
+          typst compile --input con-demos=1 --input con-ejemplos=1 apunte/alc_apunte.typ release-assets/alc-completo.pdf
           uv run --no-project --with genanki python scripts/build_apkg.py release-assets/alc-ankis.apkg
 
       - name: Publicar assets en GitHub Release

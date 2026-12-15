@@ -6,8 +6,8 @@
   "1.3.18",
   "Suma e intersección de subespacios",
   cap: "Cap 1 - Nociones básicas",
-  conclusiones: [
-    $S inter T$ y $S + T$ son siempre subespacios de $W$, pero la unión $S union T$ en general _no_ lo es (salvo cuando uno contiene al otro). Si $S inter T = {0}$, la suma es _directa_ ($S plus.o T$).
+  ejemplo: [
+    En $bb(R)^3$, si $S = chevron.l (1, 0, 0)^T, (0, 1, 0)^T chevron.r$ (plano $z = 0$) y $T = chevron.l (0, 1, 0)^T, (0, 0, 1)^T chevron.r$ (plano $x = 0$), entonces $S inter T = chevron.l (0, 1, 0)^T chevron.r$ (eje $y$) y $S + T = bb(R)^3$. Si $T' = chevron.l (0, 0, 1)^T chevron.r$, entonces $S inter T' = {0}$ y $S plus.o T' = bb(R)^3$.
   ],
 )[
   Dados subespacios $S, T$ de un $bb(K)$-espacio vectorial $W$, definimos:

@@ -6,11 +6,8 @@
   "9.1.3",
   "Cuadrados mínimos vía SVD / pseudoinversa (comparación)",
   cap: "Cap 9 - Cuadrados Mínimos",
-  conclusiones: [
-    *Comparación de métodos para $A in bb(K)^(m times n)$ ($m >= n$):*
-    - *Ecuaciones Normales (Cholesky):* más rápido ($approx m n^2 + frac(1, 3) n^3$), requiere $op("rg")(A) = n$, peor estabilidad ($kappa_2(A)^2$).
-    - *Factorización QR (Householder):* costo intermedio ($approx 2 m n^2 - frac(2, 3) n^3$), requiere $op("rg")(A) = n$, alta estabilidad ($kappa_2(A)$).
-    - *SVD ($A^dagger b$):* mayor costo, pero funciona con *cualquier rango $r <= n$* y en problemas casi singulares entrega siempre la solución de mínima norma-$2$ (permite además truncar valores singulares pequeños).
+  ejemplo: [
+    Si $A = mat(1, 1; 1, 1)$ (rango $1 < 2$) y $b = (2, 0)^T$, ni Cholesky ni QR estándar aplican sin pivoteo de rango, pero $A^dagger b$ entrega directamente $hat(x) = (1/2, 1/2)^T$ (la solución de mínima norma-$2$ entre todas las que minimizan $norm(A x - b)_2$).
   ],
 )[
   Dada $A in bb(K)^(m times n)$ de rango $r <= min{m, n}$ con SVD $A = U Sigma V^*$, la solución de cuadrados mínimos de *mínima norma-$2$* es:

@@ -6,8 +6,12 @@
   "1.4.11",
   "Propiedades de la traza",
   cap: "Cap 1 - Nociones básicas",
-  conclusiones: [
-    Es lineal ($op("tr")(alpha A + beta B) = alpha op("tr")(A) + beta op("tr")(B)$) y cíclica ($op("tr")(A B) = op("tr")(B A)$), por lo que es invariante por semejanza ($op("tr")(C^(-1) A C) = op("tr")(A)$) e igual a la suma de los autovalores contados con multiplicidad algebraica.
+  demo: [
+    - $op("tr")(A^T) = sum_(i=1)^n (A^T)_(i, i) = sum_(i=1)^n A_(i, i) = op("tr")(A)$.
+    - $op("tr")(A + B) = sum_(i=1)^n (a_(i i) + b_(i i)) = sum_(i=1)^n a_(i i) + sum_(i=1)^n b_(i i) = op("tr")(A) + op("tr")(B)$.
+  ],
+  ejemplo: [
+    Si $A = mat(1, 2; 3, 4)$ y $B = mat(0, 1; 2, 5)$, $op("tr")(A B) = 4 + 23 = 27 = 3 + 24 = op("tr")(B A)$, ilustrando además la propiedad cíclica $op("tr")(A B) = op("tr")(B A)$.
   ],
 )[
   Si $A, B in bb(R)^(n times n)$:

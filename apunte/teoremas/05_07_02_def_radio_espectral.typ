@@ -6,8 +6,8 @@
   "5.7.2",
   "Radio espectral",
   cap: "Cap 5 - Diagonalización",
-  conclusiones: [
-    $rho(A)$ *no es una norma* (ej. $mat(0, 1; 0, 0) != 0$ tiene $rho(A) = 0$). Sin embargo, siempre satisface $rho(A) <= norm(A)$ para toda norma matricial subordinada (y también $rho(A) <= norm(A)_F$).
+  ejemplo: [
+    $A = mat(0, 1; 0, 0) != 0$ tiene autovalor único $lambda = 0$, luego $rho(A) = 0$ (esto muestra que $rho(dot)$ *no* es una norma).
   ],
 )[
   Dada $A in bb(K)^(n times n)$, definimos el _radio espectral_ de $A$ como

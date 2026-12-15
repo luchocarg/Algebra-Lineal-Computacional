@@ -6,8 +6,8 @@
   "3.1.1",
   "Norma en un espacio vectorial",
   cap: "Cap 3 - Normas y Producto Interno",
-  conclusiones: [
-    De los axiomas se deduce la desigualdad triangular inversa $abs(norm(u) - norm(v)) <= norm(u - v)$, que asegura que toda norma es continua (Lipschitz con constante $1$). Además $norm(0) = 0$ (tomando $a = 0$).
+  ejemplo: [
+    En $bb(R)^2$, $|x_1| + |x_2|$ es una norma, mientras que $f(x_1, x_2) = |x_1|$ *no* lo es porque $f(0, 1) = 0$ con $(0, 1) != 0$.
   ],
 )[
   Una _norma_ de un $bb(K)$-espacio vectorial $V$ es una función $||dot|| : V -> bb(R)_(>= 0)$ que cumple:

@@ -6,8 +6,8 @@
   "6.2.3–6.2.4",
   "Conjunto de estados Pₙ y estados de equilibrio",
   cap: "Cap 6 - Procesos de Markov",
-  conclusiones: [
-    Para el autovalor $lambda = 1$ de toda matriz de Markov siempre coincide la multiplicidad algebraica con la geométrica ($m_a (1) = m_g (1)$), y existe una base del autoespacio $E_1$ formada por vectores de estado en $P_n$. Si el proceso converge a un estado límite $pi^* = lim_(k -> infinity) M^k pi^((0))$, entonces necesariamente $pi^*$ es un estado de equilibrio ($M pi^* = pi^*$).
+  ejemplo: [
+    *(La noche de los museos)* Con dos museos $A, B$: cada hora la mitad de la gente de $A$ va a $B$ (la otra mitad queda en $A$) y un cuarto de la de $B$ va a $A$ ($M = mat(1/2, 1/4; 1/2, 3/4)$). El estado de equilibrio $M pi = pi$ con $pi_1 + pi_2 = 1$ es $pi = (1/3, 2/3)^T$.
   ],
 )[
   Se define el conjunto de _vectores de estado_ (distribuciones de probabilidad) como:

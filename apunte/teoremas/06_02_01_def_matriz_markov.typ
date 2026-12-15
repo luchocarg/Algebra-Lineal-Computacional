@@ -6,8 +6,8 @@
   "6.2.1",
   "Matriz de Markov (estocástica)",
   cap: "Cap 6 - Procesos de Markov",
-  conclusiones: [
-    Con esta convención (estocástica por *columnas*), $e^T A = e^T$ para $e = (1, dots.c, 1)^T$ y $norm(A)_1 = 1$. El producto de matrices de Markov vuelve a ser una matriz de Markov.
+  ejemplo: [
+    $M = mat(1/2, 1/2; 1/2, 1/2)$ y $M' = mat(0.9, 0.2; 0.1, 0.8)$ son de Markov (entradas $>= 0$ y cada columna suma $1$, luego $norm(M)_1 = 1$).
   ],
 )[
   Decimos que una matriz $A in bb(R)^(n times n)$ es de _Markov_ (o _estocástica_) si:

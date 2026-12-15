@@ -6,8 +6,8 @@
   "2.4",
   "Condición de un problema vs. estabilidad de un algoritmo",
   cap: "Cap 2 - Números de máquina y condición",
-  conclusiones: [
-    La *condición* es una propiedad intrínseca del problema matemático (ningún algoritmo puede curar un problema mal condicionado en precisión finita). La *estabilidad* es una propiedad del algoritmo: un algoritmo estable resuelve problemas bien condicionados sin amplificar desproporcionadamente los errores de redondeo (como evaluar $e^(-12) = 1 / e^(12)$ en vez de la serie alternada).
+  ejemplo: [
+    Evaluar $e^(-12)$: la serie de Taylor $sum_(k=0)^N (-12)^k / k!$ es *inestable* porque alterna términos enormes ($approx 12^(12) / 12!$) con cancelación catastrófica; en cambio calcular $1 / e^(12)$ (sumando términos positivos) es *estable*.
   ],
 )[
   - Un problema está _bien condicionado_ si pequeñas perturbaciones relativas en los datos producen pequeñas variaciones relativas en la solución. Para evaluar $f : bb(R) -> bb(R)$ derivable en $x_0 != 0$ (con $f(x_0) != 0$), el _número de condición_ es:

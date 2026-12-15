@@ -6,8 +6,9 @@
   "4.4",
   "Descomposición LDL* y algoritmo de Cholesky",
   cap: "Cap 4 - Métodos Directos",
-  conclusiones: [
-    Toda matriz Hermitiana/simétrica definida positiva admite factorización única $A = C C^*$ con $C$ triangular inferior y diagonal positiva ($c_(i i) > 0$), obtenida de $A = L D L^*$ tomando $C = L D^(1/2)$. No requiere pivoteo, es incondicionalmente estable ($norm(C)_2^2 = norm(A)_2$), cuesta $approx frac(1, 3) n^3$ flops (la mitad que $L U$) y solo accede a la parte triangular inferior de $A$.
+  ejemplo: [
+    Para $A = mat(4, 2, -2; 2, 10, 2; -2, 2, 11)$ (SDP):
+    $c_(1, 1) = sqrt(4) = 2$, primera columna $(2, 1, -1)^T$; complemento de Schur $mat(9, 3; 3, 10)$, luego $c_(2, 2) = 3$, $c_(3, 2) = 1$ y $c_(3, 3) = sqrt(10 - 1) = 3$. Así $C = mat(2, 0, 0; 1, 3, 0; -1, 1, 3)$ cumple $C C^T = A$. (Costo: $approx frac(1, 3) n^3$ flops).
   ],
 )[
   Dada $A in bb(K)^(n times n)$ Hermitiana (o simétrica real) definida positiva, calcula $C$ triangular inferior con $c_(j, j) > 0$ tal que $A = C C^*$ (sobreescribiendo la parte triangular inferior de $A$):

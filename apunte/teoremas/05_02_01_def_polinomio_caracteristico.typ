@@ -6,8 +6,8 @@
   "5.2.1",
   "Polinomio característico",
   cap: "Cap 5 - Diagonalización",
-  conclusiones: [
-    $chi_A (lambda)$ tiene grado $n$ y sobre $bb(C)$ posee $n$ raíces contadas con multiplicidad algebraica, con $op("tr")(A) = sum_(i=1)^n lambda_i$ y $det(A) = product_(i=1)^n lambda_i$. Matrices semejantes ($C^(-1) A C$) comparten exactamente el mismo polinomio característico.
+  ejemplo: [
+    Para $A = mat(0, -1; 1, 0)$ (rotación $90 degree$), $chi_A (lambda) = det(mat(-lambda, -1; 1, -lambda)) = lambda^2 + 1$, cuyas raíces son $lambda = plus.minus i$ (no tiene autovalores reales).
   ],
 )[
   Dada $A in bb(K)^(n times n)$, llamamos _polinomio característico_ de $A$ al determinante:

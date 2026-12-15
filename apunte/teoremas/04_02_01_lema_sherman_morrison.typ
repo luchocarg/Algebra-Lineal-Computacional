@@ -6,8 +6,12 @@
   "4.2.1",
   "Fórmula de Sherman-Morrison (rango 1)",
   cap: "Cap 4 - Métodos Directos",
-  conclusiones: [
-    Permite actualizar la inversa tras una perturbación de rango $1$ en $O(n^2)$ en lugar de $O(n^3)$: si $A$ es invertible y $v^T A^(-1) u != 1$, entonces $(A - u v^T)^(-1) = A^(-1) + (A^(-1) u v^T A^(-1)) / (1 - v^T A^(-1) u)$. Además $det(I - u v^T) = 1 - v^T u$.
+  demo: [
+    Multiplicando directamente y usando la asociatividad $(u v^T)(u v^T) = u (v^T u) v^T = (v^T u) u v^T$:
+    $ (I - u v^T) (I + (u v^T) / (1 - v^T u)) = I + u v^T (frac(1, 1 - v^T u) - 1) - (v^T u) / (1 - v^T u) u v^T = I. $
+  ],
+  ejemplo: [
+    En eliminación gaussiana, las matrices elementales tienen la forma $M_i = I - z_i e_i^T$ con $e_i^T z_i = 0 != 1$; por Sherman-Morrison, su inversa es simplemente $M_i^(-1) = I + z_i e_i^T$ (solo cambiar el signo de los multiplicadores).
   ],
 )[
   Sean $u, v in bb(R)^n$ tales que $v^T u != 1$. Entonces $I - u v^T$ es invertible y además:

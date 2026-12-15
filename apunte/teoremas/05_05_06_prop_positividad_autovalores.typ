@@ -6,8 +6,13 @@
   "5.5.6",
   "Criterio espectral de positividad en Hermitianas",
   cap: "Cap 5 - Diagonalización",
-  conclusiones: [
-    Para $A$ Hermitiana DP vale $norm(A)_2 = lambda_max (A)$, $norm(A^(-1))_2 = 1 / (lambda_min (A))$ y $kappa_2(A) = (lambda_max (A)) / (lambda_min (A))$. _Atención:_ exige que $A$ sea *Hermitiana/simétrica*; una matriz no simétrica puede tener todos los autovalores positivos sin cumplir $v^T A v > 0$ para todo $v != 0$.
+  demo: [
+    Como $A$ es Hermitiana, por Prop. 5.5.2–5.5.3 existe $U$ unitaria tal que $A = U D U^*$ con $D = op("diag")(lambda_1, dots.c, lambda_n)$ real. Para todo $v != 0$, tomando $w = U^* v != 0$:
+    $ v^* A v = w^* D w = sum_(i=1)^n lambda_i |w_i|^2. $
+    Luego $v^* A v > 0$ para todo $v != 0$ si y solo si $lambda_i > 0$ para todo $i$ (evaluando en $w = e_i$ se ve la necesidad). El caso SDP ($>= 0$) es análogo.
+  ],
+  ejemplo: [
+    Para $A = mat(2, 1; 1, 2)$, sus autovalores son $lambda_1 = 3 > 0$ y $lambda_2 = 1 > 0$, luego $A$ es definida positiva y $kappa_2(A) = lambda_max / lambda_min = 3$.
   ],
 )[
   Para $A$ Hermitiana con autovalores $lambda_1, dots.c, lambda_n$:

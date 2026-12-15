@@ -6,8 +6,9 @@
   "4.2.3",
   "Matriz diagonal dominante (DD y EDD)",
   cap: "Cap 4 - Métodos Directos",
-  conclusiones: [
-    Esta definición es por *filas*. Si $A^T$ es EDD (dominancia estricta por columnas), se mantiene igualmente la invertibilidad pues $det(A^T) = det(A)$.
+  ejemplo: [
+    - $A = mat(4, -1, 1; 1, -5, 2; 0, 1, 3)$ es EDD porque $|4| > |-1| + |1| = 2$, $|-5| > |1| + |2| = 3$ y $|3| > |0| + |1| = 1$.
+    - En cambio, $mat(1, -1; -1, 1)$ es DD pero singular.
   ],
 )[
   Una matriz $A in bb(R)^(n times n), bb(C)^(n times n)$ se dice _diagonal dominante_ (_estrictamente diagonal dominante_) y se denota DD (EDD) si y solo si para todo $i$, $1 <= i <= n$:

@@ -6,8 +6,8 @@
   "3.5.2",
   "Proyector ortogonal y oblicuo",
   cap: "Cap 3 - Normas y Producto Interno",
-  conclusiones: [
-    En un proyector ortogonal, $op("ker")(P) = op("im")(P)^perp$ y $P v$ es la mejor aproximación a $v$ en $op("im")(P)$ respecto de $norm(dot)_2$ (base de cuadrados mínimos). Si $Q in bb(K)^(n times k)$ tiene columnas ortonormales, el proyector ortogonal sobre $op("im")(Q)$ es $P = Q Q^*$.
+  ejemplo: [
+    $P_1 = mat(1, 0; 0, 0)$ es proyector *ortogonal* ($op("rg")(P_1) = chevron.l e_1 chevron.r perp chevron.l e_2 chevron.r = op("ker")(P_1)$), mientras que $P_2 = mat(1, 2; 0, 0)$ es *oblicuo* ($op("ker")(P_2) = chevron.l (-2, 1)^T chevron.r$ no es ortogonal a $chevron.l e_1 chevron.r$).
   ],
 )[
   Un proyector $P$ se dice _ortogonal_ si $op("ker")(P) perp op("rg")(P)$. En otro caso, se dice _oblicuo_.

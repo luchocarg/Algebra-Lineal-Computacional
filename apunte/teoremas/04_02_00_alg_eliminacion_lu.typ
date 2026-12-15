@@ -6,8 +6,8 @@
   "4.2–4.3",
   "Eliminación Gaussiana y factorización PA = LU",
   cap: "Cap 4 - Métodos Directos",
-  conclusiones: [
-    El costo de factorizar es $approx frac(2, 3) n^3$ flops; una vez obtenida $P A = L U$, resolver cada lado derecho $b$ (sustitución hacia adelante $L y = P b$ y hacia atrás $U x = y$) cuesta solo $O(n^2)$ ($approx 2 n^2$ flops). Con pivoteo parcial se garantiza $|l_(i j)| <= 1$; la ventaja frente a QR es que cuesta la mitad, aunque su estabilidad depende del factor de crecimiento de $U$.
+  ejemplo: [
+    Para $A = mat(0, 1; 2, 4)$, el pivoteo parcial intercambia las filas ($P = mat(0, 1; 1, 0)$) dando $P A = mat(2, 4; 0, 1) = L U$ con $L = I_2$ y $U = mat(2, 4; 0, 1)$. (Costo de factorizar: $approx frac(2, 3) n^3$ flops; resolver cada $b$: $O(n^2)$).
   ],
 )[
   Para resolver $A x = b$ ($A in bb(K)^(n times n)$ invertible), en cada paso $k = 1, dots.c, n - 1$:

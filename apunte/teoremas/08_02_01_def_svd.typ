@@ -6,8 +6,8 @@
   "8.2.1",
   "Descomposición en Valores Singulares (SVD)",
   cap: "Cap 8 - SVD",
-  conclusiones: [
-    La cantidad de valores singulares no nulos es $r = op("rg")(A)$. La SVD entrega bases ortonormales de los cuatro subespacios fundamentales: las primeras $r$ columnas de $U$ generan $op("im")(A)$ y las últimas $m - r$ generan $op("ker")(A^*)$; las primeras $r$ columnas de $V$ generan $op("im")(A^*)$ y las últimas $n - r$ generan $op("ker")(A)$. Además $A = sum_(i=1)^r sigma_i u_i v_i^*$.
+  ejemplo: [
+    Para $A = mat(3, 0; 0, 0; 0, -2)$, $U = mat(1, 0, 0; 0, 0, 1; 0, 1, 0)$, $Sigma = mat(3, 0; 0, 2; 0, 0)$ y $V = mat(1, 0; 0, -1)$, con valores singulares $sigma_1 = 3$ y $sigma_2 = 2$.
   ],
 )[
   Dada $A in bb(K)^(m times n)$, la _descomposición en valores singulares_ (SVD) es una factorización $A = U Sigma V^*$ con $U in bb(K)^(m times m)$ y $V in bb(K)^(n times n)$ unitarias y $Sigma in bb(R)^(m times n)$ de la forma

@@ -12,7 +12,7 @@
 #let prop-extra-color = rgb("#0e7490")
 
 #let _con-demos = "con-demos" in sys.inputs
-#let _con-conclusiones = "con-conclusiones" in sys.inputs
+#let _con-ejemplos = "con-ejemplos" in sys.inputs
 #let _anki-export = "anki-export" in sys.inputs
 
 #let _alc-ankis-config() = configure(
@@ -51,7 +51,7 @@
       above: 0.3em,
       below: below,
     )[
-      #text(weight: "bold", fill: gray.darken(25%))[Demostración.] #demo #h(1fr) $square.stroked$
+      #text(weight: "bold", fill: gray.darken(25%))[Demostración.] #demo #h(0.6em)#h(1fr) $square.stroked$
     ]
   } else if requiere-demo {
     block(
@@ -69,22 +69,22 @@
   }
 }
 
-#let _conclusiones-block(conclusiones) = {
-  if conclusiones != none {
+#let _ejemplo-block(ejemplo, below: 0.95em) = {
+  if ejemplo != none {
     block(
       width: 100%,
       inset: (x: 1.05em, y: 0.65em),
       radius: 4pt,
-      fill: rgb("#f0f9ff"),
-      stroke: (left: 2pt + rgb("#0284c7")),
+      fill: rgb("#f0fdf4"),
+      stroke: (left: 2pt + rgb("#16a34a")),
       breakable: false,
       above: 0.3em,
-      below: 0.95em,
+      below: below,
     )[
-      #text(size: 9.5pt, weight: "bold", fill: rgb("#0369a1"))[Conclusiones:]
+      #text(size: 9.5pt, weight: "bold", fill: rgb("#15803d"))[Ejemplo:]
       #v(0.35em)
       #set text(size: 9.8pt)
-      #conclusiones
+      #ejemplo
     ]
   }
 }
@@ -100,7 +100,7 @@
   cap: none,
   tag-tipo: "item",
   demo: none,
-  conclusiones: none,
+  ejemplo: none,
   requiere-demo: true,
 ) = {
   let target-deck = if cap != none { "ALC::" + cap } else { "ALC" }
@@ -128,18 +128,18 @@
     ]
   } else {
     let tiene-demo = _con-demos and (demo != none or requiere-demo)
-    let tiene-concl = _con-conclusiones and conclusiones != none
-    card-block(accent, kind, numero, name, body, below: if tiene-demo or tiene-concl { 0.3em } else { 0.95em })
+    let tiene-ej = _con-ejemplos and ejemplo != none
+    card-block(accent, kind, numero, name, body, below: if tiene-demo or tiene-ej { 0.3em } else { 0.95em })
     if tiene-demo {
-      _demo-block(demo, requiere-demo, below: if tiene-concl { 0.3em } else { 0.95em })
+      _demo-block(demo, requiere-demo, below: if tiene-ej { 0.3em } else { 0.95em })
     }
-    if tiene-concl {
-      _conclusiones-block(conclusiones)
+    if tiene-ej {
+      _ejemplo-block(ejemplo)
     }
   }
 }
 
-#let definicion(label, numero, name, body, cap: none, demo: none, conclusiones: none) = _item(
+#let definicion(label, numero, name, body, cap: none, demo: none, ejemplo: none) = _item(
   label,
   "Definición",
   "Definí",
@@ -150,11 +150,11 @@
   cap: cap,
   tag-tipo: "definicion",
   demo: demo,
-  conclusiones: conclusiones,
+  ejemplo: ejemplo,
   requiere-demo: false,
 )
 
-#let teorema(label, numero, name, body, cap: none, demo: none, conclusiones: none) = _item(
+#let teorema(label, numero, name, body, cap: none, demo: none, ejemplo: none) = _item(
   label,
   "Teorema",
   "Enunciá el teorema:",
@@ -165,10 +165,10 @@
   cap: cap,
   tag-tipo: "teorema",
   demo: demo,
-  conclusiones: conclusiones,
+  ejemplo: ejemplo,
 )
 
-#let proposicion(label, numero, name, body, cap: none, demo: none, conclusiones: none) = _item(
+#let proposicion(label, numero, name, body, cap: none, demo: none, ejemplo: none) = _item(
   label,
   "Proposición",
   "Enunciá la proposición:",
@@ -179,10 +179,10 @@
   cap: cap,
   tag-tipo: "proposicion",
   demo: demo,
-  conclusiones: conclusiones,
+  ejemplo: ejemplo,
 )
 
-#let lema(label, numero, name, body, cap: none, demo: none, conclusiones: none) = _item(
+#let lema(label, numero, name, body, cap: none, demo: none, ejemplo: none) = _item(
   label,
   "Lema",
   "Enunciá el lema:",
@@ -193,10 +193,10 @@
   cap: cap,
   tag-tipo: "lema",
   demo: demo,
-  conclusiones: conclusiones,
+  ejemplo: ejemplo,
 )
 
-#let corolario(label, numero, name, body, cap: none, demo: none, conclusiones: none) = _item(
+#let corolario(label, numero, name, body, cap: none, demo: none, ejemplo: none) = _item(
   label,
   "Corolario",
   "Enunciá el corolario:",
@@ -207,10 +207,10 @@
   cap: cap,
   tag-tipo: "corolario",
   demo: demo,
-  conclusiones: conclusiones,
+  ejemplo: ejemplo,
 )
 
-#let propiedad(label, numero, name, body, cap: none, demo: none, conclusiones: none) = _item(
+#let propiedad(label, numero, name, body, cap: none, demo: none, ejemplo: none) = _item(
   label,
   "Propiedad",
   "Enunciá la propiedad:",
@@ -221,11 +221,11 @@
   cap: cap,
   tag-tipo: "propiedad",
   demo: demo,
-  conclusiones: conclusiones,
+  ejemplo: ejemplo,
   requiere-demo: false,
 )
 
-#let algoritmo(label, numero, name, body, cap: none, demo: none, conclusiones: none) = _item(
+#let algoritmo(label, numero, name, body, cap: none, demo: none, ejemplo: none) = _item(
   label,
   "Algoritmo",
   "Describí el algoritmo:",
@@ -236,7 +236,7 @@
   cap: cap,
   tag-tipo: "algoritmo",
   demo: demo,
-  conclusiones: conclusiones,
+  ejemplo: ejemplo,
   requiere-demo: false,
 )
 
@@ -252,22 +252,22 @@
     show outline: it => none
     body
   } else {
-    let titulo-final = if _con-demos and _con-conclusiones {
-      "ALC — Teoremas, Demostraciones y Conclusiones"
+    let titulo-final = if _con-demos and _con-ejemplos {
+      "ALC — Teoremas, Demostraciones y Ejemplos"
     } else if _con-demos {
       "ALC — Teoremas y Demostraciones"
-    } else if _con-conclusiones {
-      "ALC — Teoremas y Conclusiones"
+    } else if _con-ejemplos {
+      "ALC — Teoremas y Ejemplos"
     } else {
       titulo
     }
     let subtitulo-final = subtitulo
-    let header-tag = if _con-demos and _con-conclusiones {
-      [Teoremas, demos y conclusiones]
+    let header-tag = if _con-demos and _con-ejemplos {
+      [Teoremas, demos y ejemplos]
     } else if _con-demos {
       [Teoremas y demostraciones]
-    } else if _con-conclusiones {
-      [Teoremas y conclusiones]
+    } else if _con-ejemplos {
+      [Teoremas y ejemplos]
     } else {
       [Teoremas]
     }

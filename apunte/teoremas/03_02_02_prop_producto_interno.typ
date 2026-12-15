@@ -6,8 +6,13 @@
   "3.2.2",
   "Propiedades del producto interno y proyección sobre un vector",
   cap: "Cap 3 - Normas y Producto Interno",
-  conclusiones: [
-    La propiedad $chevron.l A w, x chevron.r = chevron.l w, A^* x chevron.r$ permite pasar una matriz de un lado al otro del producto interno conjugándola y trasponiéndola. En una base ortonormal ${v_1, dots.c, v_n}$, las coordenadas de $w$ son simplemente $alpha_i = v_i^* w$ ($O(n^2)$ operaciones en vez de $O(n^3)$) y vale la identidad de Parseval $norm(w)_2^2 = sum_(i=1)^n |alpha_i|^2$ (Obs. 3.2.8).
+  demo: [
+    1 y 2 siguen directamente de la definición $chevron.l x, y chevron.r = x^* y$ y las propiedades del conjugado.
+    3. $chevron.l A w, x chevron.r = (A w)^* x = w^* A^* x = chevron.l w, A^* x chevron.r$.
+    4. Tomando $P_v (w) = alpha v$ tal que $w - alpha v perp v$, resulta $0 = v^* (w - alpha v) = v^* w - alpha norm(v)_2^2 => alpha = (v^* w) / (norm(v)_2^2)$.
+  ],
+  ejemplo: [
+    La proyección de $w = (3, 1)^T$ sobre $v = (1, 1)^T$ es $P_v (w) = (1 dot 3 + 1 dot 1) / (1^2 + 1^2) (1, 1)^T = (2, 2)^T$, y el residuo $w - P_v (w) = (1, -1)^T$ es ortogonal a $v$.
   ],
 )[
   Para $x, y, z in bb(K)^n$, $w in bb(K)^m$, $a, b in bb(K)$ y $A in bb(K)^(n times m)$:

@@ -6,8 +6,10 @@
   "8.4.2",
   "Mínimo de ||Ax||₂ y último valor singular",
   cap: "Cap 8 - SVD",
-  conclusiones: [
-    El mínimo se alcanza en $x = v_n$. La hipótesis $op("rg")(A) = n$ (que exige $m >= n$) garantiza $sigma_n (A) > 0$; si $op("rg")(A) < n$, existe $x != 0$ en $op("ker")(A)$ y el mínimo es $0$. Si $A$ es cuadrada invertible, $norm(A^(-1))_2 = 1 / (sigma_n (A))$.
+  demo: [
+    Como $op("rg")(A) = n$, necesariamente $m >= n$ y $sigma_1 >= dots.c >= sigma_n > 0$. Usando $A = U Sigma V^*$ y $y = V^* x$ (con $norm(y)_2 = norm(x)_2 = 1$):
+    $ norm(A x)_2^2 = norm(Sigma y)_2^2 = sum_(i=1)^n sigma_i^2 |y_i|^2 >= sigma_n^2 sum_(i=1)^n |y_i|^2 = sigma_n^2, $
+    alcanzándose la igualdad en $y = e_n$, es decir $x = v_n$.
   ],
 )[
   Si $A in bb(K)^(m times n)$ y $op("rg")(A) = n$, entonces:

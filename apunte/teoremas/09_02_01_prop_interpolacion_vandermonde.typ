@@ -6,8 +6,11 @@
   "9.2",
   "Interpolación polinomial, Vandermonde y Lagrange",
   cap: "Cap 9 - Cuadrados Mínimos",
-  conclusiones: [
-    Aunque la matriz de Vandermonde cuadrada es teóricamente invertible si los nodos $x_i$ son distintos, su número de condición crece *exponencialmente* con el grado $n$ (muy mal condicionada). Además, interpolar muchos puntos equiespaciados con un polinomio de grado alto produce fuertes oscilaciones en los bordes (_fenómeno de Runge_) y sobreajuste al ruido; en la práctica conviene ajustar por *cuadrados mínimos* un polinomio de grado $n << m$ (donde la matriz rectangular de Vandermonde sigue teniendo columnas LI mientras haya al menos $n + 1$ nodos distintos).
+  demo: [
+    La existencia sigue de la forma de Lagrange: como $L_i (x_j) = delta_(i j)$ y cada $L_i$ tiene grado $n$, $p_n (x) = sum_(i=0)^n y_i L_i (x)$ interpola los $n + 1$ puntos. Para la unicidad, si $q_n$ también los interpola, $p_n - q_n$ es un polinomio de grado $<= n$ con al menos $n + 1$ raíces distintas ($x_0, dots.c, x_n$), luego $p_n - q_n equiv 0$.
+  ],
+  ejemplo: [
+    Interpolar $(-1, 1), (0, 0), (1, 1)$ da $L_0 (x) = x(x-1)/2$, $L_1 (x) = 1 - x^2$, $L_2 (x) = x(x+1)/2$, resultando $p_2 (x) = x^2$. (En grado alto con puntos equiespaciados aparece el _fenómeno de Runge_ y $V$ es muy mal condicionada).
   ],
 )[
   Dados $n + 1$ puntos ${(x_0, y_0), dots.c, (x_n, y_n)}$ con nodos $x_i != x_j$ ($i != j$), existe un *único* polinomio $p_n (x) = sum_(k=0)^n a_k x^k$ de grado $<= n$ tal que $p_n (x_i) = y_i$:

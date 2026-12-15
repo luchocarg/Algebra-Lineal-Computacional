@@ -6,8 +6,8 @@
   "3.5.1",
   "Proyector",
   cap: "Cap 3 - Normas y Producto Interno",
-  conclusiones: [
-    $I - P$ también es proyector, con $op("im")(I - P) = op("ker")(P)$ y $op("ker")(I - P) = op("im")(P)$, luego $bb(K)^n = op("im")(P) plus.o op("ker")(P)$. Sus únicos autovalores posibles son $0$ y $1$, siempre es diagonalizable, y cumple $norm(P) >= 1$ en cualquier norma subordinada (pues $P != 0$ y $norm(P) = norm(P^2) <= norm(P)^2$).
+  ejemplo: [
+    $P = mat(1, 1; 0, 0)$ satisface $P^2 = P$, proyecta sobre $chevron.l (1, 0)^T chevron.r$ paralelamente a $chevron.l (-1, 1)^T chevron.r$ (oblicuo, pues $P != P^T$).
   ],
 )[
   Una matriz $0 != P in bb(K)^(n times n)$ se dice un _proyector_ si $P^2 = P$.

@@ -6,8 +6,8 @@
   "4.3.3",
   "Cota de crecimiento en pivoteo completo",
   cap: "Cap 4 - Métodos Directos",
-  conclusiones: [
-    Acota el crecimiento de $U$ de forma mucho más moderada que la cota $2^(n-1)$ del pivoteo parcial, pero exige buscar el máximo en toda la submatriz activa ($O(n^3)$ comparaciones), por lo que en la práctica se suele preferir pivoteo parcial.
+  demo: [
+    (Esquema de Wilkinson) Al elegir en cada paso $k$ el pivote máximo en toda la submatriz activa $(n - k + 1) times (n - k + 1)$, la desigualdad de Hadamard aplicada a los bloques activos acota cada pivote $|u_(k, k)|$ en función del determinante del menor principal y del máximo anterior, obteniendo el crecimiento subexponencial $sqrt(n) (2 dot 3^(1/2) dots.c n^(1/(n-1)))^(1/2) norm(A)_infinity$.
   ],
 )[
   En aritmética exacta, para el algoritmo de pivoteo completo se tiene:

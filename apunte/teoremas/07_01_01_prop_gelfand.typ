@@ -6,8 +6,8 @@
   "7.1.1",
   "Fórmula de Gelfand para el radio espectral",
   cap: "Cap 7 - Métodos Iterativos",
-  conclusiones: [
-    Caracteriza la tasa asintótica de decaimiento de las potencias: para $k$ grande, $norm(M^k)$ se comporta como $rho(M)^k$. En métodos iterativos, cuanto menor sea $rho(M) < 1$, más rápida es la convergencia (para reducir el error un factor $epsilon$, se necesitan $approx (ln epsilon) / (ln rho(M))$ iteraciones).
+  demo: [
+    Por Prop. 5.7.4, para todo $k >= 1$, $rho(M)^k = rho(M^k) <= norm(M^k)$, luego $rho(M) <= norm(M^k)^(1/k)$. Recíprocamente, para todo $epsilon > 0$, la matriz $M_epsilon = M / (rho(M) + epsilon)$ tiene $rho(M_epsilon) < 1$, así que por Prop. 5.7.5 $norm(M_epsilon^k) -> 0$ y existe $K$ tal que $norm(M^k) <= (rho(M) + epsilon)^k$ para $k >= K$, es decir $norm(M^k)^(1/k) <= rho(M) + epsilon$.
   ],
 )[
   Para toda norma subordinada $||dot||$ vale que:

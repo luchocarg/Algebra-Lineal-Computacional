@@ -6,8 +6,8 @@
   "5.7.1",
   "Norma-2 de una matriz diagonal",
   cap: "Cap 5 - Diagonalización",
-  conclusiones: [
-    Por invariancia unitaria (Prop. 3.3.7), se extiende a toda matriz *normal*: si $A = U D U^*$, entonces $norm(A)_2 = rho(A)$ y (si es invertible) $kappa_2(A) = (max_i abs(lambda_i)) / (min_i abs(lambda_i))$. Para matrices *no normales*, en general $rho(A) < norm(A)_2$.
+  demo: [
+    Para todo $x$ con $norm(x)_2 = 1$, $norm(A x)_2^2 = sum_(i=1)^n |lambda_i|^2 |x_i|^2 <= (max_i |lambda_i|)^2 sum_(i=1)^n |x_i|^2 = (max_i |lambda_i|)^2$. La igualdad se alcanza tomando $x = e_(i^*)$ donde $|lambda_(i^*)| = max_i |lambda_i|$.
   ],
 )[
   Si $A = op("diag")(lambda_1, dots.c, lambda_n)$, entonces $||A||_2 = max_i {|lambda_i|}$.

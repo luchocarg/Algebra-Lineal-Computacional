@@ -6,8 +6,11 @@
   "1.4.6",
   "Invariancia del espacio fila al triangular",
   cap: "Cap 1 - Nociones básicas",
-  conclusiones: [
-    Justifica calcular $op("rg")(A)$ contando las filas no nulas tras triangular. _Atención:_ las operaciones elementales por fila preservan el espacio fila y el núcleo $op("ker")(A)$, pero en general *cambian el espacio columna* $op("im")(A)$.
+  demo: [
+    Cada paso de la eliminación gaussiana aplica una operación elemental de filas invertible (permutar filas, escalar por $alpha != 0$, o sumar $beta f_j$ a $f_i$). Cada nueva fila es combinación lineal de las anteriores y viceversa, de modo que el espacio generado por las filas permanece invariante.
+  ],
+  ejemplo: [
+    Al triangular $mat(1, 2; 2, 4)$ se obtiene $mat(1, 2; 0, 0)$: el espacio fila sigue siendo $chevron.l (1, 2) chevron.r$ (rango 1), aunque el espacio columna cambió de $chevron.l (1, 2)^T chevron.r$ a $chevron.l (1, 0)^T chevron.r$.
   ],
 )[
   El espacio vectorial generado por las filas de una matriz antes o después de triangular es el mismo.

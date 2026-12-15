@@ -6,8 +6,9 @@
   "1.6.2",
   "Transformación lineal",
   cap: "Cap 1 - Nociones básicas",
-  conclusiones: [
-    Toda transformación lineal verifica $f(0) = 0$ y $f(-v) = -f(v)$; si $f(0) != 0$ queda descartada la linealidad. Sobre un $bb(K)$-espacio general, la homogeneidad rige para todo $a in bb(K)$.
+  ejemplo: [
+    - $f : bb(R)^n -> bb(R)^m$ dada por $f(x) = A x$ es lineal.
+    - $g(x) = x + (1, 0)^T$ *no* es lineal porque $g(0) = (1, 0)^T != 0$.
   ],
 )[
   Dados dos espacios vectoriales $V$ y $W$, una función $f : V -> W$ se llama _transformación lineal_ si cumple:
