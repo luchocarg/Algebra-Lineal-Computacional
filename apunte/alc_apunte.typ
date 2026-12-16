@@ -4,7 +4,6 @@
 
 #show: alc-ankis-doc.with(
   titulo: "Resumen de Álgebra Lineal Computacional",
-  subtitulo: "Álgebra Lineal Computacional",
 )
 
 #outline(title: "Índice", indent: auto, depth: 1)

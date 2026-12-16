@@ -355,8 +355,8 @@
 )
 
 #let alc-ankis-doc(
-  titulo: "Álgebra Lineal Computacional — Teoremas",
-  subtitulo: "Definiciones, teoremas, proposiciones, lemas y corolarios",
+  titulo: "Resumen de Álgebra Lineal Computacional",
+  subtitulo: auto,
   body,
 ) = {
   _alc-ankis-config()
@@ -367,7 +367,17 @@
     body
   } else {
     let titulo-final = titulo
-    let subtitulo-final = subtitulo
+    let subtitulo-final = if subtitulo != auto {
+      subtitulo
+    } else if _con-demos and _con-ejemplos {
+      "Teoremas, demostraciones y ejemplos"
+    } else if _con-demos {
+      "Teoremas, definiciones y demostraciones"
+    } else if _con-ejemplos {
+      "Teoremas, definiciones y ejemplos"
+    } else {
+      "Definiciones, propiedades, teoremas y algoritmos"
+    }
     let header-tag = if _con-demos and _con-ejemplos {
       [Teoremas, demos y ejemplos]
     } else if _con-demos {
