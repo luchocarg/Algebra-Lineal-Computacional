@@ -18,7 +18,6 @@
 #let _cloze-active = state("alc-cloze-active", 0)
 #let _cloze-reveal = state("alc-cloze-reveal", false)
 
-// Hueco Cloze: invisible en los PDFs, interactivo al exportar tarjetas Anki.
 #let cl(id, body) = {
   if not _anki-export {
     body
@@ -357,7 +356,7 @@
 
 #let alc-ankis-doc(
   titulo: "Álgebra Lineal Computacional — Teoremas",
-  subtitulo: "Definiciones, teoremas, proposiciones, lemas y corolarios de ALC-apunte.pdf",
+  subtitulo: "Definiciones, teoremas, proposiciones, lemas y corolarios",
   body,
 ) = {
   _alc-ankis-config()
@@ -367,15 +366,7 @@
     show outline: it => none
     body
   } else {
-    let titulo-final = if _con-demos and _con-ejemplos {
-      "ALC — Teoremas, Demostraciones y Ejemplos"
-    } else if _con-demos {
-      "ALC — Teoremas y Demostraciones"
-    } else if _con-ejemplos {
-      "ALC — Teoremas y Ejemplos"
-    } else {
-      titulo
-    }
+    let titulo-final = titulo
     let subtitulo-final = subtitulo
     let header-tag = if _con-demos and _con-ejemplos {
       [Teoremas, demos y ejemplos]
