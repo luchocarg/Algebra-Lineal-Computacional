@@ -4,7 +4,7 @@
 
 #show: alc-ankis-doc.with(
   titulo: "Resumen de Álgebra Lineal Computacional",
-  subtitulo: "Créditos a Maro y Agustina por gran parte del material",
+  subtitulo: "Definiciones, teoremas, proposiciones, lemas y corolarios",
 )
 
 #outline(title: "Índice", indent: auto, depth: 1)
