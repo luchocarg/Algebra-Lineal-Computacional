@@ -6,6 +6,7 @@
   "3.4.4",
   "Distancia relativa a matrices singulares",
   cap: "Cap 3 - Normas y Producto Interno",
+  clozes: 1,
   demo: [
     Si $A$ es singular, $1 / kappa(A) = 0$ y el ínfimo es $0$ (tomando $B = A$). Si $A$ es invertible, sea $B$ singular cualquiera y $0 != v in op("ker")(B)$. Definiendo $w = A v != 0$, se tiene $B v = 0$, luego
     $ 0 != norm(w) = norm((A - B) v) <= norm(A - B) norm(A^(-1) w) <= norm(A - B) norm(A^(-1)) norm(w). $
@@ -16,5 +17,5 @@
   ],
 )[
   Para $A in bb(R)^(n times n)$, asumiendo $1 / kappa(A) = 0$ en caso de que $A$ no sea invertible, se tiene:
-  $ 1 / kappa(A) = inf_(B "singular") norm(A - B) / norm(A). $
+  $ #cl(1, $1 / kappa(A)$) = inf_(B "singular") #cl(1, $norm(A - B) / norm(A)$). $
 ]

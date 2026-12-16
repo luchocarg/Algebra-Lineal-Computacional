@@ -6,6 +6,7 @@
   "1.7.2",
   "Estructura de las soluciones de Ax = b",
   cap: "Cap 1 - Nociones básicas",
+  clozes: 1,
   demo: [
     Si $x$ es cualquier solución de $A x = b$, entonces $A(x - tilde(x)) = A x - A tilde(x) = b - b = 0$, luego $v = x - tilde(x) in op("ker")(A)$ y $x = tilde(x) + v$. Recíprocamente, si $A v = 0$, entonces $A(tilde(x) + v) = A tilde(x) + A v = b + 0 = b$.
   ],
@@ -14,5 +15,5 @@
   ],
 )[
   Dado el sistema $A x = b$, si $tilde(x)$ es una solución particular del sistema, el conjunto de todas las soluciones es:
-  $ S = {tilde(x) + v : v "es solución del sistema homogéneo" A x = 0}. $
+  $ S = {#cl(1, $tilde(x) + v$) : #cl(1, $v "es solución del sistema homogéneo" A x = 0$)}. $
 ]

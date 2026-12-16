@@ -6,6 +6,7 @@
   "1.4.14",
   "Criterios de nulidad del determinante",
   cap: "Cap 1 - Nociones básicas",
+  clozes: 1,
   demo: [
     - Si $A$ tiene dos filas iguales, al intercambiarlas la matriz no cambia pero $det(A) = -det(A)$, luego $det(A) = 0$.
     - Si tiene una fila de ceros, multiplicarla por $0$ da $det(A) = 0 dot det(A) = 0$.
@@ -14,5 +15,5 @@
 )[
   - Si $A$ tiene dos filas iguales, $det(A) = 0$.
   - Si $A$ tiene una fila de ceros, $det(A) = 0$.
-  - $det(A) = 0$ si y solo si $A$ es singular.
+  - $det(A) = 0$ si y solo si #cl(1)[$A$ es singular].
 ]

@@ -6,6 +6,7 @@
   "3.1.6",
   "Equivalencias explícitas entre normas vectoriales",
   cap: "Cap 3 - Normas y Producto Interno",
+  clozes: 2,
   demo: [
     1. $norm(x)_2^2 = sum |x_i|^2 <= (sum |x_i|)^2 = norm(x)_1^2$, luego $norm(x)_2 <= norm(x)_1$. Por Cauchy-Schwarz con $(1, dots.c, 1)^T$, $norm(x)_1 = sum 1 dot |x_i| <= sqrt(n) norm(x)_2$.
     2. Si $k$ es el índice con $|x_k| = norm(x)_infinity$, entonces $norm(x)_infinity^2 = |x_k|^2 <= sum_(i=1)^n |x_i|^2 = norm(x)_2^2 <= n norm(x)_infinity^2$.
@@ -16,7 +17,7 @@
   ],
 )[
   Para todo $x in bb(K)^n$ se verifican:
-  1. $norm(x)_2 <= norm(x)_1 <= sqrt(n) norm(x)_2$.
-  2. $norm(x)_infinity <= norm(x)_2 <= sqrt(n) norm(x)_infinity$.
-  3. $norm(x)_infinity <= norm(x)_1 <= n norm(x)_infinity$.
+  1. $norm(x)_2 <= norm(x)_1 <= #cl(1, $sqrt(n)$) norm(x)_2$.
+  2. $norm(x)_infinity <= norm(x)_2 <= #cl(1, $sqrt(n)$) norm(x)_infinity$.
+  3. $norm(x)_infinity <= norm(x)_1 <= #cl(2, $n$) norm(x)_infinity$.
 ]

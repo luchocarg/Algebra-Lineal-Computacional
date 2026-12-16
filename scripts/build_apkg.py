@@ -13,23 +13,10 @@ from pathlib import Path
 
 import genanki
 
-MODEL_ID = 1784329105
+BASIC_MODEL_ID = 1784329105
+CLOZE_MODEL_ID = 1784329106
 
-ALC_MODEL = genanki.Model(
-    MODEL_ID,
-    "ALC Básico (SVG)",
-    fields=[
-        {"name": "Anverso"},
-        {"name": "Reverso"},
-    ],
-    templates=[
-        {
-            "name": "Tarjeta 1",
-            "qfmt": '<div class="alc-card">{{Anverso}}</div>',
-            "afmt": '{{FrontSide}}<hr id="answer"><div class="alc-card">{{Reverso}}</div>',
-        },
-    ],
-    css="""
+CARD_CSS = """
 .card {
   font-family: sans-serif;
   text-align: center;
@@ -48,7 +35,40 @@ ALC_MODEL = genanki.Model(
 .nightMode .alc-card img {
   filter: invert(1) hue-rotate(180deg);
 }
-""",
+"""
+
+ALC_BASIC_MODEL = genanki.Model(
+    BASIC_MODEL_ID,
+    "ALC Básico (SVG)",
+    fields=[
+        {"name": "Anverso"},
+        {"name": "Reverso"},
+    ],
+    templates=[
+        {
+            "name": "Tarjeta 1",
+            "qfmt": '<div class="alc-card">{{Anverso}}</div>',
+            "afmt": '{{FrontSide}}<hr id="answer"><div class="alc-card">{{Reverso}}</div>',
+        },
+    ],
+    css=CARD_CSS,
+)
+
+ALC_CLOZE_MODEL = genanki.Model(
+    CLOZE_MODEL_ID,
+    "ALC Cloze (SVG)",
+    fields=[
+        {"name": "Anverso"},
+        {"name": "Reverso"},
+    ],
+    templates=[
+        {
+            "name": "Tarjeta 1",
+            "qfmt": '<div class="alc-card">{{Anverso}}</div>',
+            "afmt": '<div class="alc-card">{{Reverso}}</div>',
+        },
+    ],
+    css=CARD_CSS,
 )
 
 
@@ -61,13 +81,17 @@ def stable_id(name: str) -> int:
 def build_apkg(typ_path: Path, out_path: Path) -> None:
     """Compila las tarjetas SVG con Typst y empaqueta todas las notas en un .apkg."""
     query_res = subprocess.run(
-        ["typst", "query", str(typ_path), "<ankify-note>"],
+        ["typst", "query", "--input", "anki-export=1", str(typ_path), "<alc-anki-card>"],
         check=True,
         capture_output=True,
         text=True,
     )
     raw_notes = json.loads(query_res.stdout)
     notes = [entry["value"] for entry in raw_notes]
+
+    labels = [m["label"] for m in notes]
+    if len(labels) != len(set(labels)):
+        raise RuntimeError("Hay etiquetas de tarjeta duplicadas en <alc-anki-card>")
 
     with tempfile.TemporaryDirectory() as tmp:
         tmp_dir = Path(tmp)
@@ -114,8 +138,11 @@ def build_apkg(typ_path: Path, out_path: Path) -> None:
             shutil.copyfile(back_src, back_dst)
             media_files.extend([str(front_dst), str(back_dst)])
 
+            card_kind = meta.get("kind") or "basic"
+            model = ALC_CLOZE_MODEL if card_kind == "cloze" else ALC_BASIC_MODEL
+
             note = genanki.Note(
-                model=ALC_MODEL,
+                model=model,
                 fields=[f'<img src="{front_name}">', f'<img src="{back_name}">'],
                 tags=tags,
                 guid=genanki.guid_for("alc", label),

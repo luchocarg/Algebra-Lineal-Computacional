@@ -6,6 +6,7 @@
   "5.7.4",
   "Radio espectral como ínfimo de normas",
   cap: "Cap 5 - Diagonalización",
+  clozes: 1,
   demo: [
     Probamos $rho(A) <= norm(A)$ para toda norma subordinada (sobre $bb(C)$): si $lambda$ es autovalor de $A$ con autovector $v$ normalizado ($norm(v) = 1$), entonces
     $ |lambda| = |lambda| norm(v) = norm(lambda v) = norm(A v) <= norm(A) norm(v) = norm(A). $
@@ -13,5 +14,5 @@
   ],
 )[
   Sea $A in bb(K)^(n times n)$, entonces:
-  $ rho(A) = inf{||A|| : ||dot|| "es una norma subordinada"}. $
+  $ rho(A) = #cl(1, $inf{||A|| : ||dot|| "es una norma subordinada"}$). $
 ]

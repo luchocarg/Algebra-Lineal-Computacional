@@ -6,6 +6,7 @@
   "1.4.11",
   "Propiedades de la traza",
   cap: "Cap 1 - Nociones básicas",
+  clozes: 1,
   demo: [
     - $op("tr")(A^T) = sum_(i=1)^n (A^T)_(i, i) = sum_(i=1)^n A_(i, i) = op("tr")(A)$.
     - $op("tr")(A + B) = sum_(i=1)^n (a_(i i) + b_(i i)) = sum_(i=1)^n a_(i i) + sum_(i=1)^n b_(i i) = op("tr")(A) + op("tr")(B)$.
@@ -15,6 +16,6 @@
   ],
 )[
   Si $A, B in bb(R)^(n times n)$:
-  - $op("tr")(A^T) = op("tr")(A)$
-  - $op("tr")(A + B) = op("tr")(A) + op("tr")(B)$
+  - $op("tr")(A^T) = #cl(1, $op("tr")(A)$)$
+  - $op("tr")(A + B) = #cl(1, $op("tr")(A) + op("tr")(B)$)$
 ]

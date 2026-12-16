@@ -15,6 +15,45 @@
 #let _con-ejemplos = "con-ejemplos" in sys.inputs
 #let _anki-export = "anki-export" in sys.inputs
 
+#let _cloze-active = state("alc-cloze-active", 0)
+#let _cloze-reveal = state("alc-cloze-reveal", false)
+
+// Hueco Cloze: invisible en los PDFs, interactivo al exportar tarjetas Anki.
+#let cl(id, body) = {
+  if not _anki-export {
+    body
+  } else {
+    context {
+      let active = _cloze-active.get()
+      let reveal = _cloze-reveal.get()
+      if active == id {
+        if reveal {
+          box(
+            fill: rgb("#dbeafe"),
+            inset: (x: 3.5pt, y: 2pt),
+            radius: 2.5pt,
+            baseline: 2pt,
+          )[
+            #text(fill: rgb("#1d4ed8"), weight: "bold")[#body]
+          ]
+        } else {
+          box(
+            fill: rgb("#eff6ff"),
+            stroke: 0.75pt + rgb("#2563eb"),
+            inset: (x: 4.5pt, y: 2pt),
+            radius: 2.5pt,
+            baseline: 2pt,
+          )[
+            #text(fill: rgb("#2563eb"), weight: "bold")[#"[...]"]
+          ]
+        }
+      } else {
+        body
+      }
+    }
+  }
+}
+
 #let _alc-ankis-config() = configure(
   scale: 1.6,
   defaults: (
@@ -101,6 +140,7 @@
   tag-tipo: "item",
   demo: none,
   ejemplo: none,
+  clozes: 0,
   requiere-demo: true,
 ) = {
   let target-deck = if cap != none { "ALC::" + cap } else { "ALC" }
@@ -116,16 +156,51 @@
     tags: item-tags,
   )
   if _anki-export {
-    page(width: 16cm, height: auto, margin: 0.45cm, fill: none)[
-      #set text(lang: "es", size: 15pt)
-      #set par(justify: true, leading: 0.68em)
-      #prompt-verbo *#name* _(ALC #numero)_.
-    ]
-    page(width: 16cm, height: auto, margin: 0.45cm, fill: none)[
-      #set text(lang: "es", size: 15pt)
-      #set par(justify: true, leading: 0.68em)
-      #body
-    ]
+    if clozes > 0 {
+      for k in range(1, clozes + 1) {
+        page(width: 16cm, height: auto, margin: 0.45cm, fill: none)[
+          #metadata((
+            label: label + "-c" + str(k),
+            deck: target-deck,
+            tags: item-tags + ("cloze",),
+            kind: "cloze",
+          )) <alc-anki-card>
+          #set text(lang: "es", size: 14pt)
+          #set par(justify: true, leading: 0.72em)
+          #_cloze-active.update(k)
+          #_cloze-reveal.update(false)
+          #text(size: 10.5pt, fill: accent, weight: "bold")[#kind #numero — #name]
+          #v(0.35em)
+          #body
+        ]
+        page(width: 16cm, height: auto, margin: 0.45cm, fill: none)[
+          #set text(lang: "es", size: 14pt)
+          #set par(justify: true, leading: 0.72em)
+          #_cloze-active.update(k)
+          #_cloze-reveal.update(true)
+          #text(size: 10.5pt, fill: accent, weight: "bold")[#kind #numero — #name]
+          #v(0.35em)
+          #body
+        ]
+      }
+    } else {
+      page(width: 16cm, height: auto, margin: 0.45cm, fill: none)[
+        #metadata((
+          label: label,
+          deck: target-deck,
+          tags: item-tags,
+          kind: "basic",
+        )) <alc-anki-card>
+        #set text(lang: "es", size: 15pt)
+        #set par(justify: true, leading: 0.68em)
+        #prompt-verbo *#name* _(ALC #numero)_.
+      ]
+      page(width: 16cm, height: auto, margin: 0.45cm, fill: none)[
+        #set text(lang: "es", size: 15pt)
+        #set par(justify: true, leading: 0.68em)
+        #body
+      ]
+    }
   } else {
     let tiene-demo = _con-demos and (demo != none or requiere-demo)
     let tiene-ej = _con-ejemplos and ejemplo != none
@@ -139,7 +214,40 @@
   }
 }
 
-#let definicion(label, numero, name, body, cap: none, demo: none, ejemplo: none) = _item(
+#let vf(label, afirmacion, respuesta, es-verdadero: false, tema: none) = {
+  if _anki-export {
+    let tags = if tema != none { ("alc", "vf", tema) } else { ("alc", "vf") }
+    let badge-color = if es-verdadero { rgb("#15803d") } else { rgb("#b91c1c") }
+    let badge-fill = if es-verdadero { rgb("#dcfce7") } else { rgb("#fee2e2") }
+    let badge-text = if es-verdadero { "VERDADERO" } else { "FALSO" }
+    page(width: 16cm, height: auto, margin: 0.45cm, fill: none)[
+      #metadata((
+        label: label,
+        deck: "ALC::Verdadero o Falso",
+        tags: tags,
+        kind: "basic",
+      )) <alc-anki-card>
+      #set text(lang: "es", size: 14.5pt)
+      #set par(justify: true, leading: 0.72em)
+      #box(fill: rgb("#fef3c7"), inset: (x: 6pt, y: 2.5pt), radius: 3pt)[
+        #text(size: 10pt, fill: rgb("#b45309"), weight: "bold")[Verdadero o Falso]
+      ]
+      #v(0.4em)
+      #afirmacion
+    ]
+    page(width: 16cm, height: auto, margin: 0.45cm, fill: none)[
+      #set text(lang: "es", size: 14.5pt)
+      #set par(justify: true, leading: 0.72em)
+      #box(fill: badge-fill, inset: (x: 6pt, y: 2.5pt), radius: 3pt)[
+        #text(size: 10.5pt, fill: badge-color, weight: "bold")[#badge-text]
+      ]
+      #v(0.4em)
+      #respuesta
+    ]
+  }
+}
+
+#let definicion(label, numero, name, body, cap: none, demo: none, ejemplo: none, clozes: 0) = _item(
   label,
   "Definición",
   "Definí",
@@ -151,10 +259,11 @@
   tag-tipo: "definicion",
   demo: demo,
   ejemplo: ejemplo,
+  clozes: clozes,
   requiere-demo: false,
 )
 
-#let teorema(label, numero, name, body, cap: none, demo: none, ejemplo: none) = _item(
+#let teorema(label, numero, name, body, cap: none, demo: none, ejemplo: none, clozes: 0) = _item(
   label,
   "Teorema",
   "Enunciá el teorema:",
@@ -166,9 +275,10 @@
   tag-tipo: "teorema",
   demo: demo,
   ejemplo: ejemplo,
+  clozes: clozes,
 )
 
-#let proposicion(label, numero, name, body, cap: none, demo: none, ejemplo: none) = _item(
+#let proposicion(label, numero, name, body, cap: none, demo: none, ejemplo: none, clozes: 0) = _item(
   label,
   "Proposición",
   "Enunciá la proposición:",
@@ -180,9 +290,10 @@
   tag-tipo: "proposicion",
   demo: demo,
   ejemplo: ejemplo,
+  clozes: clozes,
 )
 
-#let lema(label, numero, name, body, cap: none, demo: none, ejemplo: none) = _item(
+#let lema(label, numero, name, body, cap: none, demo: none, ejemplo: none, clozes: 0) = _item(
   label,
   "Lema",
   "Enunciá el lema:",
@@ -194,9 +305,10 @@
   tag-tipo: "lema",
   demo: demo,
   ejemplo: ejemplo,
+  clozes: clozes,
 )
 
-#let corolario(label, numero, name, body, cap: none, demo: none, ejemplo: none) = _item(
+#let corolario(label, numero, name, body, cap: none, demo: none, ejemplo: none, clozes: 0) = _item(
   label,
   "Corolario",
   "Enunciá el corolario:",
@@ -208,9 +320,10 @@
   tag-tipo: "corolario",
   demo: demo,
   ejemplo: ejemplo,
+  clozes: clozes,
 )
 
-#let propiedad(label, numero, name, body, cap: none, demo: none, ejemplo: none) = _item(
+#let propiedad(label, numero, name, body, cap: none, demo: none, ejemplo: none, clozes: 0) = _item(
   label,
   "Propiedad",
   "Enunciá la propiedad:",
@@ -222,10 +335,11 @@
   tag-tipo: "propiedad",
   demo: demo,
   ejemplo: ejemplo,
+  clozes: clozes,
   requiere-demo: false,
 )
 
-#let algoritmo(label, numero, name, body, cap: none, demo: none, ejemplo: none) = _item(
+#let algoritmo(label, numero, name, body, cap: none, demo: none, ejemplo: none, clozes: 0) = _item(
   label,
   "Algoritmo",
   "Describí el algoritmo:",
@@ -237,6 +351,7 @@
   tag-tipo: "algoritmo",
   demo: demo,
   ejemplo: ejemplo,
+  clozes: clozes,
   requiere-demo: false,
 )
 

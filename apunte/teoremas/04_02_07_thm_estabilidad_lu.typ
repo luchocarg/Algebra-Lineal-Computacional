@@ -6,6 +6,7 @@
   "4.2.7",
   "Error hacia atrás de LU en punto flotante",
   cap: "Cap 4 - Métodos Directos",
+  clozes: 1,
   demo: [
     En cada uno de los $n - 1$ pasos de eliminación en aritmética de punto flotante, cada multiplicador $tilde(l)_(i, k)$ y cada actualización $tilde(a)_(i, j)^((k)) = op("fl")(tilde(a)_(i, j)^((k-1)) - tilde(l)_(i, k) tilde(a)_(k, j)^((k-1)))$ introduce un error relativo de orden $epsilon$ proporcional a $|tilde(a)_(i, j)^((k-1))| + |tilde(l)_(i, k)| |tilde(a)_(k, j)^((k-1))|$. Sumando las contribuciones de los $n - 1$ pasos se obtiene entrada a entrada la cota $|tilde(L) tilde(U) - A| lt.tilde 2(n - 1) epsilon (|A| + |tilde(L)| |tilde(U)|)$.
   ],
@@ -14,5 +15,5 @@
   ],
 )[
   Sea $A in bb(K)^(n times n)$. Si el algoritmo $L U$ no produce pivotes nulos, la factorización producida por la máquina verifica:
-  $ tilde(L) tilde(U) = A + Delta A, quad "donde" |Delta A| lt.tilde 2(n - 1) epsilon (|A| + |tilde(L)| |tilde(U)|). $
+  $ tilde(L) tilde(U) = A + Delta A, quad "donde" |Delta A| lt.tilde #cl(1, $2(n - 1) epsilon (|A| + |tilde(L)| |tilde(U)|)$). $
 ]

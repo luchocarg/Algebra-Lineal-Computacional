@@ -3,8 +3,8 @@
 #import "teoremas/_estilo.typ": *
 
 #show: alc-ankis-doc.with(
-  titulo: "Álgebra Lineal Computacional",
-  subtitulo: "Definiciones, propiedades, teoremas y algoritmos de ALC-apunte.pdf",
+  titulo: "Resumen de Álgebra Lineal Computacional",
+  subtitulo: "Créditos a Maro y Agustina por gran parte del material",
 )
 
 #outline(title: "Índice", indent: auto, depth: 1)
@@ -161,3 +161,7 @@
 #include "teoremas/09_01_04_alg_cm_svd.typ"
 #include "teoremas/09_02_01_prop_interpolacion_vandermonde.typ"
 #include "teoremas/09_03_01_prop_regularizacion_tikhonov.typ"
+
+#if "anki-export" in sys.inputs {
+  include "ankis_vf.typ"
+}
