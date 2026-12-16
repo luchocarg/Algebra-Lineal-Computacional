@@ -1,6 +1,6 @@
 # Álgebra Lineal Computacional
 
-Créditos y agradecimientos a **Maro** y **@agustinacf** por el material compartido y buena parte de las demostraciones y ejemplos.
+Créditos y agradecimientos a **Maro** y **@agustinacf** por buena parte de las demostraciones y ejemplos.
 
 ## Compilación
 
